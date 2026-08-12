@@ -1,0 +1,4 @@
+# Private files containing full client PII - do not publish
+Medical_System_Agreement_Signing.html
+Agreement/
+.claude/

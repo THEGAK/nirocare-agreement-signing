@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Agreement — Medical Centre Management System | Flex Tech Solution</title>
+<style>
+  :root{
+    --blue:#1955a8;
+    --blue-dark:#123c7a;
+    --blue-light:#eaf1fb;
+    --ink:#1c2430;
+    --muted:#5b6774;
+    --border:#d9e2ec;
+    --paper:#ffffff;
+    --bg:#eef2f7;
+    --ok:#1a8a4a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:32px 20px 80px;}
+  .doc{
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:10px;
+    box-shadow:0 2px 14px rgba(20,40,80,.06);
+    padding:44px 48px;
+  }
+  .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:8px;}
+  .brand h1{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:0;}
+  .status-pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:#fde8c8;color:#8a5300;}
+  .status-pill.signed{background:#dcf3e4;color:var(--ok);}
+  h2.title{font-size:26px;margin:6px 0 2px;color:var(--ink);}
+  .subtitle{color:var(--muted);margin:0 0 22px;font-size:14.5px;}
+  .meta-row{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:24px;}
+  .meta-row span{background:var(--blue-light);color:var(--blue-dark);padding:4px 10px;border-radius:6px;}
+
+  .party-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 30px;}
+  .party{background:var(--blue-light);border:1px solid #d7e5f7;border-radius:8px;padding:14px 16px;}
+  .party h4{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--blue-dark);}
+  .party p{margin:2px 0;font-size:13.5px;color:var(--ink);}
+  .party p b{color:var(--ink);}
+  .party.wide{grid-column:1 / -1;}
+
+  h3{
+    color:var(--blue-dark);
+    font-size:16px;
+    margin:30px 0 8px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--blue-light);
+  }
+  h4.sub{font-size:14px;margin:16px 0 6px;color:var(--ink);}
+  p{font-size:14.5px;margin:8px 0;color:#2a333e;}
+  ul{margin:6px 0 6px 20px;padding:0;font-size:14.5px;color:#2a333e;}
+  li{margin:3px 0;}
+
+  table.pricing{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13.5px;}
+  table.pricing th,table.pricing td{border:1px solid var(--border);padding:8px 10px;text-align:left;}
+  table.pricing th{background:var(--blue-light);color:var(--blue-dark);font-weight:600;}
+  table.pricing tr:nth-child(even) td{background:#f8fafc;}
+
+  .note{font-size:13px;color:var(--muted);background:#f5f7fa;border-left:3px solid #c7d3e0;padding:8px 12px;border-radius:4px;margin:10px 0;}
+
+  .sign-section{margin-top:40px;border-top:2px solid var(--blue-light);padding-top:26px;}
+  .sign-section h3{border:none;margin-top:0;}
+  .sign-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px;}
+  @media (max-width:640px){.sign-grid,.party-grid{grid-template-columns:1fr;}}
+
+  .sign-block{border:1px solid var(--border);border-radius:8px;padding:16px;}
+  .sign-block h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-dark);}
+  .sign-line{border-bottom:1px solid #9fb0c3;min-height:26px;font-family:'Brush Script MT',cursive;font-size:22px;color:var(--ink);padding-top:8px;}
+  .fixed-sig .sign-line{color:var(--muted);font-style:italic;font-family:inherit;font-size:13.5px;}
+  .field-row{margin-top:10px;font-size:13px;color:var(--muted);}
+
+  label.f-label{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px;font-weight:600;}
+  input[type=text], input[type=date]{
+    width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;font-size:14px;font-family:inherit;background:#fff;
+  }
+  input[type=text]:focus,input[type=date]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue);}
+
+  canvas#padCanvas{
+    width:100%;height:150px;border:1.5px dashed #a9bcd2;border-radius:8px;background:#fcfdff;touch-action:none;cursor:crosshair;
+  }
+  .pad-actions{display:flex;justify-content:space-between;align-items:center;margin-top:6px;}
+  .pad-hint{font-size:12px;color:var(--muted);}
+  .btn{
+    border:none;border-radius:7px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:transform .05s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-ghost{background:#eef2f7;color:var(--ink);}
+  .btn-ghost:hover{background:#e2e8f0;}
+  .btn-blue{background:var(--blue);color:#fff;}
+  .btn-blue:hover{background:var(--blue-dark);}
+  .btn-blue:disabled{background:#a9bcd2;cursor:not-allowed;}
+
+  .agree-row{display:flex;align-items:flex-start;gap:10px;margin:22px 0 6px;font-size:13.5px;background:#f8fafc;padding:12px 14px;border-radius:8px;border:1px solid var(--border);}
+  .agree-row input{margin-top:3px;width:16px;height:16px;flex:none;}
+
+  .submit-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+  .submit-row .btn{padding:12px 22px;font-size:14.5px;}
+
+  .confirm-box{display:none;margin-top:18px;background:#dcf3e4;border:1px solid #b7e3c6;color:#1a4d31;padding:16px 18px;border-radius:8px;font-size:14px;}
+  .confirm-box b{display:block;margin-bottom:4px;font-size:15px;}
+  .hash{font-family:monospace;font-size:12px;color:#3a5a46;word-break:break-all;background:#c9ead4;padding:6px 8px;border-radius:5px;margin-top:8px;display:inline-block;}
+
+  .signed-img{max-height:70px;display:none;margin-top:4px;}
+
+  footer.legalfoot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;}
+
+  @media print{
+    body{background:#fff;}
+    .wrap{padding:0;max-width:100%;}
+    .doc{box-shadow:none;border:none;padding:10px;}
+    .no-print{display:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="doc" id="doc">
+
+    <div class="brand">
+      <h1>Flex Tech Solution</h1>
+      <span class="status-pill" id="statusPill">Awaiting Signature</span>
+    </div>
+    <h2 class="title">Medical Centre Management System</h2>
+    <p class="subtitle">Software Development &amp; Service Agreement — Admin Dashboard covering Patient Management, Accounting, Treatment Records, Stock Management &amp; HR</p>
+    <div class="meta-row">
+      <span>Agreement Date: 8th August 2026</span>
+      <span>Client: K.M. Nalin Dharmasena</span>
+      <span>Business: Nirocare Medical Centre</span>
+    </div>
+
+    <p>This Service Agreement ("Agreement") is made and entered into on the date of last signature below, by and between the following parties, together referred to as the "Parties." The Company agrees to design, develop, host, and support a medical centre management system for the Client, as detailed below. There is currently no public-facing website included in this Agreement — only the administrative dashboard described in Section 2.</p>
+
+    <div class="party-grid">
+      <div class="party">
+        <h4>The Company (Service Provider)</h4>
+        <p><b>Name:</b> Flex Tech Solution</p>
+        <p><b>Phone:</b> 0777425706</p>
+        <p><b>Address:</b> Nugasewana Lower Road, Hasalaka, Kandy</p>
+      </div>
+      <div class="party">
+        <h4>The Client (Customer)</h4>
+        <p><b>Name:</b> K.M. Nalin Dharmasena</p>
+        <p><b>Phone:</b> (on file with Flex Tech Solution)</p>
+        <p><b>Email:</b> (on file with Flex Tech Solution)</p>
+        <p><b>Address:</b> (on file with Flex Tech Solution)</p>
+        <p><b>NIC:</b> (on file with Flex Tech Solution)</p>
+      </div>
+      <div class="party wide">
+        <h4>Medical Centre</h4>
+        <p><b>Business Name:</b> Nirocare Medical Centre</p>
+        <p><b>Phone:</b> (on file with Flex Tech Solution)</p>
+        <p><b>Address:</b> (on file with Flex Tech Solution)</p>
+        <p><b>Email:</b> [to be provided]</p>
+      </div>
+    </div>
+
+    <h3>1. Purpose</h3>
+    <p>The Company shall develop and maintain a private, admin-only web-based management system for Nirocare Medical Centre, designed to digitize and streamline core clinic administration. This system is for internal staff use only and is not a public website. Theme colour: Blue, matching the business logo.</p>
+
+    <h3>2. System Scope / Software Requirements Specification (SRS Summary)</h3>
+    <h4 class="sub">2.1 Patient Management Module</h4>
+    <ul>
+      <li>Register and maintain patient records (personal details, contact information, medical history)</li>
+      <li>Search, filter, and retrieve patient records</li>
+      <li>Track patient visit history</li>
+    </ul>
+    <h4 class="sub">2.2 Treatment Module</h4>
+    <ul>
+      <li>Record treatments, diagnoses, and prescriptions per visit</li>
+      <li>Link treatment records to the relevant patient profile</li>
+      <li>View treatment history by patient or by date</li>
+    </ul>
+    <h4 class="sub">2.3 Accounting Module</h4>
+    <ul>
+      <li>Record income from patient charges / services rendered</li>
+      <li>Record expenses and other outgoing payments</li>
+      <li>Generate basic financial summaries and reports</li>
+    </ul>
+    <h4 class="sub">2.4 Stock Management Module</h4>
+    <ul>
+      <li>Maintain inventory of medicines and clinic supplies</li>
+      <li>Track stock in / stock out and current stock levels</li>
+      <li>Low-stock alerts / stock status view</li>
+    </ul>
+    <h4 class="sub">2.5 HR Module</h4>
+    <ul>
+      <li>Maintain staff records and roles</li>
+      <li>Basic attendance and staff management functions</li>
+      <li>Role-based access control for system users</li>
+    </ul>
+    <h4 class="sub">2.6 General System Requirements</h4>
+    <ul>
+      <li>Secure admin login and role-based user permissions</li>
+      <li>Centralized, single-tenant system hosted on the Company's recommended server</li>
+      <li>Responsive dashboard usable on desktop and tablet devices</li>
+    </ul>
+
+    <h3>3. Out of Scope (Available on Request, at Additional Cost)</h3>
+    <p>The following are NOT included in this Agreement's base price and will be quoted and charged separately if the Client requests them:</p>
+    <ul>
+      <li>Public-facing website for the medical center — development fee to be quoted at the time it is requested</li>
+      <li>AI-powered features of any kind</li>
+      <li>SMS notification / messaging service integration</li>
+    </ul>
+    <p>Any other functionality not listed under Section 2 is likewise considered out of scope unless agreed in writing as a new feature under Section 6.</p>
+
+    <h3>4. Pricing &amp; Payment Terms</h3>
+    <table class="pricing">
+      <tr><th>Item</th><th>Charge</th><th>Frequency</th></tr>
+      <tr><td>System development fee (admin dashboard as per Section 2 scope)</td><td>LKR 50,000</td><td>One-time</td></tr>
+      <tr><td>Server hosting — 1st year</td><td>USD 35</td><td>Year 1</td></tr>
+      <tr><td>Domain registration — 1st year</td><td>Free</td><td>Year 1</td></tr>
+      <tr><td>Annual renewal (server hosting + domain), from Year 2 onward</td><td>USD 50</td><td>Yearly, from Year 2</td></tr>
+      <tr><td>Service restoration / re-integration fee (if unpaid for 1 month or more)</td><td>LKR 5,000</td><td>Per occurrence</td></tr>
+      <tr><td>AI features (if requested)</td><td>Quoted separately</td><td>On request</td></tr>
+      <tr><td>SMS service integration (if requested)</td><td>Quoted separately</td><td>On request</td></tr>
+      <tr><td>Public-facing website (if requested)</td><td>Quoted at time of request</td><td>On request</td></tr>
+    </table>
+    <p>The system development fee of LKR 50,000 is a one-time charge for building the admin dashboard described in Section 2. Server hosting for the first year is charged at USD 35, and domain registration for the first year is provided free of charge. From the beginning of the second year onward, the Client must pay an annual renewal fee of USD 50 to continue server hosting and domain registration.</p>
+
+    <h3>5. Non-Payment &amp; Service Suspension</h3>
+    <ul>
+      <li>If the annual renewal fee is not paid when due, the system, server, and domain services will be disconnected.</li>
+      <li>If payment remains outstanding for one (1) month or more from the due date, a service restoration / re-integration fee of LKR 5,000 will apply in addition to the outstanding renewal fee, in order to restore the server and domain.</li>
+      <li>The Company is not responsible for any data loss or business disruption resulting from service suspension due to non-payment.</li>
+    </ul>
+
+    <h3>6. Bug Fixes, Updates &amp; New Feature Requests</h3>
+    <ul>
+      <li><b>Bug fixes:</b> The Company agrees to fix any problems in the system's existing (current) functions for the lifetime of the system, free of charge. Fixes will be carried out within a reasonable and proper turnaround time appropriate to the issue — this is not an instant-fix or guaranteed same-day service.</li>
+      <li><b>Updates:</b> The Company will provide free updates to the system for its lifetime.</li>
+      <li><b>New features / suggestions:</b> The Company will consider and may implement Client suggestions or new functions free of charge. No delivery timeframe is guaranteed for new feature implementation.</li>
+    </ul>
+    <p>This clause covers functionality within the original scope in Section 2 only. Features listed under Section 3 (Out of Scope) remain chargeable.</p>
+
+    <h3>7. Client Responsibilities</h3>
+    <ul>
+      <li>Provide accurate business, staff, and patient-intake information needed to configure the system</li>
+      <li>Review and confirm functionality during setup and testing</li>
+      <li>Make payments (development fee and annual renewals) as per the agreed schedule</li>
+      <li>Ensure any content or data supplied does not infringe on third-party rights and complies with applicable data protection obligations for patient information</li>
+    </ul>
+
+    <h3>8. Ownership &amp; Intellectual Property</h3>
+    <p>Upon full payment of the development fee, the Client shall have the right to use the system for the operation of Nirocare Medical Centre. The Company retains ownership of the underlying source code, architecture, and any reusable components, and may reuse general (non-Client-specific) code in other projects. The Company retains the right to showcase the completed system in its portfolio and marketing materials, without disclosing confidential patient data, unless the Client requests otherwise in writing.</p>
+
+    <h3>9. Data Protection &amp; Confidentiality</h3>
+    <p>Both Parties agree to keep confidential any business, financial, patient, or personal information encountered during this engagement, and not to disclose such information to any third party without prior written consent, except as required by law. The Company will apply reasonable technical safeguards to protect patient data stored within the system.</p>
+
+    <h3>10. Termination</h3>
+    <p>Either Party may terminate this Agreement by providing written notice to the other Party. If terminated by the Client after work has commenced, the Client shall pay the Company for all work completed up to the date of termination. Any amount already paid is non-refundable unless otherwise agreed. Termination does not affect any renewal fees already due.</p>
+
+    <h3>11. Limitation of Liability</h3>
+    <p>The Company shall not be held liable for any indirect, incidental, or consequential damages arising from the use of the system, including but not limited to loss of business, data, or revenue, except where such liability cannot be excluded by law. The Company is not liable for service interruption caused by non-payment of renewal fees as described in Section 5.</p>
+
+    <h3>12. Governing Law</h3>
+    <p>This Agreement shall be governed by and interpreted in accordance with the laws of the Democratic Socialist Republic of Sri Lanka. Any disputes arising from this Agreement shall first be attempted to be resolved amicably between the Parties before pursuing formal legal action.</p>
+
+    <h3>13. Entire Agreement</h3>
+    <p>This Agreement constitutes the entire understanding between the Parties regarding the system described herein and supersedes any prior discussions or agreements, written or verbal. Any amendments must be made in writing and signed by both Parties.</p>
+
+    <!-- SIGNATURE SECTION -->
+    <div class="sign-section">
+      <h3>Acceptance &amp; Signatures</h3>
+      <p>By signing below, both Parties acknowledge that they have read, understood, and agree to be bound by the terms of this Agreement.</p>
+
+      <div class="sign-grid">
+        <div class="sign-block fixed-sig">
+          <h4>For the Company — Flex Tech Solution</h4>
+          <div class="sign-line">Flex Tech Solution</div>
+          <div class="field-row">Name: Flex Tech Solution — Authorized Representative<br>Date: 8th August 2026</div>
+        </div>
+
+        <div class="sign-block" id="clientBlock">
+          <h4>For the Client</h4>
+
+          <label class="f-label" for="clientName">Full legal name</label>
+          <input type="text" id="clientName" value="K.M. Nalin Dharmasena">
+
+          <label class="f-label" for="clientDate">Date</label>
+          <input type="date" id="clientDate">
+
+          <label class="f-label">Draw your signature below</label>
+          <canvas id="padCanvas" width="600" height="150"></canvas>
+          <img id="signedImg" class="signed-img" alt="Signature">
+          <div class="pad-actions no-print">
+            <span class="pad-hint">Use your mouse or finger to sign</span>
+            <button class="btn btn-ghost" id="clearPad" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="agree-row no-print">
+        <input type="checkbox" id="agreeBox">
+        <label for="agreeBox">I, the Client named above, confirm that I have read and understood this Agreement in full, and I agree to be legally bound by all of its terms and conditions, including the pricing, payment, and renewal terms in Section 4 and Section 5.</label>
+      </div>
+
+      <div class="submit-row no-print">
+        <button class="btn btn-blue" id="submitBtn" disabled>Sign &amp; Accept Agreement</button>
+        <button class="btn btn-ghost" id="printBtn">Print / Save as PDF</button>
+      </div>
+
+      <div class="confirm-box" id="confirmBox">
+        <b>✔ Agreement signed successfully</b>
+        <span id="confirmText"></span>
+        <div class="hash" id="confirmHash"></div>
+        <div class="no-print" style="margin-top:12px;">
+          <button class="btn btn-blue" id="downloadBtn">Download Signed Agreement (PDF)</button>
+          <button class="btn btn-ghost" id="printBtn2">Print / Save as PDF</button>
+          <button class="btn btn-ghost" id="resetBtn">Start Over (clear this device)</button>
+        </div>
+        <p class="pad-hint no-print" style="margin-top:10px;">A copy of this signed agreement is saved in this browser, so reopening this page on this device will show it signed again — you can revisit and download it anytime.</p>
+      </div>
+    </div>
+
+    <footer class="legalfoot">Flex Tech Solution — Medical Centre Management System Agreement — generated for electronic signature</footer>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+(function(){
+  var EMAILJS_SERVICE_ID = 'service_mkp3gib';
+  var EMAILJS_TEMPLATE_ID = 'template_6v4zesv';
+  var EMAILJS_PUBLIC_KEY = 'v4byfyCdLK_e9okyV';
+
+  if(typeof emailjs !== 'undefined'){
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  }
+
+  function sendSignedNotification(name, date, stamp, hash, dataUrl){
+    if(typeof emailjs === 'undefined') return;
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      signer_name: name,
+      signer_date: date,
+      signer_stamp: stamp,
+      signer_hash: hash,
+      signature_image: dataUrl
+    }).catch(function(err){
+      console.warn('Agreement-signed email notification failed:', err);
+    });
+  }
+
+  var canvas = document.getElementById('padCanvas');
+  var ctx = canvas.getContext('2d');
+  var drawing = false, hasSignature = false;
+  var lastX = 0, lastY = 0;
+
+  function resizeCanvas(){
+    var ratio = window.devicePixelRatio || 1;
+    var rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#1c2430';
+  }
+  window.addEventListener('resize', function(){
+    var data = hasSignature ? canvas.toDataURL() : null;
+    resizeCanvas();
+    if(data){
+      var img = new Image();
+      img.onload = function(){ ctx.drawImage(img,0,0, canvas.getBoundingClientRect().width, canvas.getBoundingClientRect().height); };
+      img.src = data;
+    }
+  });
+  resizeCanvas();
+
+  function pos(e){
+    var rect = canvas.getBoundingClientRect();
+    var cx = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    var cy = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    return {x:cx, y:cy};
+  }
+  function start(e){
+    drawing = true; hasSignature = true;
+    var p = pos(e); lastX = p.x; lastY = p.y;
+    e.preventDefault();
+  }
+  function move(e){
+    if(!drawing) return;
+    var p = pos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    lastX = p.x; lastY = p.y;
+    e.preventDefault();
+  }
+  function end(){ drawing = false; checkReady(); }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+
+  document.getElementById('clearPad').addEventListener('click', function(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    hasSignature = false;
+    checkReady();
+  });
+
+  var dateInput = document.getElementById('clientDate');
+  var today = new Date().toISOString().slice(0,10);
+  dateInput.value = today;
+
+  var agreeBox = document.getElementById('agreeBox');
+  var submitBtn = document.getElementById('submitBtn');
+  var nameInput = document.getElementById('clientName');
+
+  function checkReady(){
+    submitBtn.disabled = !(hasSignature && agreeBox.checked && nameInput.value.trim().length > 1 && dateInput.value);
+  }
+  agreeBox.addEventListener('change', checkReady);
+  nameInput.addEventListener('input', checkReady);
+  dateInput.addEventListener('change', checkReady);
+
+  function simpleHash(str){
+    var h = 0;
+    for(var i=0;i<str.length;i++){ h = (Math.imul(31,h) + str.charCodeAt(i))|0; }
+    return (h>>>0).toString(16).toUpperCase();
+  }
+
+  var STORAGE_KEY = 'ftAgreementSignature_v1';
+  function saveRecord(rec){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(rec)); }catch(e){}
+  }
+  function loadRecord(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+  function clearRecordStorage(){
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+  }
+
+  function applySignedState(dataUrl, name, date, stamp, hash){
+    var img = document.getElementById('signedImg');
+    img.src = dataUrl;
+    img.style.display = 'block';
+    canvas.style.display = 'none';
+    var padActions = document.querySelectorAll('#clientBlock .pad-actions')[0];
+    if(padActions) padActions.style.display = 'none';
+
+    nameInput.value = name;
+    dateInput.value = date;
+    nameInput.disabled = true;
+    dateInput.disabled = true;
+    agreeBox.checked = true;
+    agreeBox.disabled = true;
+
+    document.getElementById('confirmText').textContent =
+      'Signed by ' + name + ' on ' + date + ' at ' + stamp + '.';
+    document.getElementById('confirmHash').textContent = 'Signature record ID: ' + hash;
+    document.getElementById('confirmBox').style.display = 'block';
+    document.getElementById('statusPill').textContent = 'Signed';
+    document.getElementById('statusPill').classList.add('signed');
+
+    submitBtn.style.display = 'none';
+  }
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    if(submitBtn.disabled) return;
+
+    var dataUrl = canvas.toDataURL('image/png');
+    var stamp = new Date().toString();
+    var record = nameInput.value + '|' + dateInput.value + '|' + stamp;
+    var hash = simpleHash(record + dataUrl.length);
+
+    applySignedState(dataUrl, nameInput.value, dateInput.value, stamp, hash);
+    saveRecord({name: nameInput.value, date: dateInput.value, stamp: stamp, hash: hash, sigDataUrl: dataUrl});
+    sendSignedNotification(nameInput.value, dateInput.value, stamp, hash, dataUrl);
+
+    window.scrollTo({top: document.getElementById('confirmBox').offsetTop - 40, behavior:'smooth'});
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if(!window.confirm('This clears the signed copy stored on this device/browser. The client will need to sign again. Continue?')) return;
+    clearRecordStorage();
+    location.reload();
+  });
+
+  (function restoreIfSigned(){
+    var existing = loadRecord();
+    if(existing && existing.sigDataUrl){
+      hasSignature = true;
+      applySignedState(existing.sigDataUrl, existing.name, existing.date, existing.stamp, existing.hash);
+    }
+  })();
+
+  function doPrint(){ window.print(); }
+  document.getElementById('printBtn').addEventListener('click', doPrint);
+  document.getElementById('printBtn2').addEventListener('click', doPrint);
+
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    var btn = this;
+    var originalLabel = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Preparing PDF…';
+
+    var doc = document.getElementById('doc');
+
+    var hiddenEls = Array.prototype.slice.call(doc.querySelectorAll('.no-print'));
+    var prevDisplay = hiddenEls.map(function(el){ return el.style.display; });
+    hiddenEls.forEach(function(el){ el.style.display = 'none'; });
+
+    var filename = 'Signed_Agreement_' + nameInput.value.replace(/\s+/g,'_') + '.pdf';
+    var opt = {
+      margin: 10,
+      filename: filename,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'] }
+    };
+
+    function restore(){
+      hiddenEls.forEach(function(el, i){ el.style.display = prevDisplay[i]; });
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }
+
+    if(typeof html2pdf === 'undefined'){
+      restore();
+      alert('PDF generator failed to load (check your internet connection). Please use "Print / Save as PDF" instead.');
+      return;
+    }
+
+    window.scrollTo(0, 0);
+    html2pdf().set(opt).from(doc).save().then(restore).catch(function(err){
+      restore();
+      alert('PDF generation failed: ' + err + '\nPlease use "Print / Save as PDF" instead.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
